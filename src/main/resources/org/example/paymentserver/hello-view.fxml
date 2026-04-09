@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.paymentserver.HelloController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- StackPane kullanarak nesneleri üst üste bindiriyoruz -->
+    <StackPane>
+        <ImageView fx:id="paymentImage" fitHeight="150.0" fitWidth="350.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+                <Image url="@testImage.png" />
+            </image>
+        </ImageView>
+
+        <!-- Beyaz alanın üzerine gelecek olan fiyat etiketi -->
+        <!-- Padding veya Translation ile tam beyaz kutunun içine hizalayabilirsin -->
+        <Label fx:id="amountText" text="" textFill="#1a1a1a">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+            <StackPane.margin>
+                <Insets left="100.0" /> <!-- Beyaz alan sağ tarafta olduğu için sağa itiyoruz -->
+            </StackPane.margin>
+        </Label>
+    </StackPane>
+
+    <Button fx:id="submitBtn" disable="true" onAction="#onSubmitButtonClick" text="Onayla ve Yanıt Gönder" />
+</VBox>
